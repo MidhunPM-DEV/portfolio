@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { ArrowDown } from "lucide-react";
 import { SITE_CONFIG } from "@/data/portfolio";
+import { KeralaClock } from "./KeralaClock";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
 
 export function Hero() {
@@ -26,15 +27,15 @@ export function Hero() {
       aria-label="Introduction"
       className="relative flex min-h-[100svh] w-full flex-col items-center justify-between overflow-x-clip bg-[#0A0A0A] px-5 pt-22 pb-8 sm:px-8 md:pt-24 lg:px-14 lg:pt-24 lg:pb-10"
     >
-      {/* Mobile-only compact location line directly beneath top header */}
-      <motion.p
+      {/* Mobile-only compact location + live IST clock line beneath top header */}
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.7, delay: 0.25, ease: EDITORIAL_EASE }}
-        className="mb-5 text-center text-[10px] tracking-[0.18em] text-[#888888] uppercase sm:hidden"
+        className="mb-5 flex justify-center sm:hidden"
       >
-        {SITE_CONFIG.location}
-      </motion.p>
+        <KeralaClock className="text-[10px] tracking-[0.16em] text-[#888888] uppercase" />
+      </motion.div>
 
       {/* Main focal stack: central B&W portrait + overlapping display headline + supporting copy */}
       <div className="relative my-auto flex w-full max-w-[1440px] flex-col items-center justify-center">

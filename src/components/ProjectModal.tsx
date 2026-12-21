@@ -46,6 +46,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ x: "100%", opacity: 0.6 }}
             transition={{ duration: 0.5, ease: EDITORIAL_EASE }}
             onClick={(e) => e.stopPropagation()}
+            data-lenis-prevent
             className="relative flex h-full w-full max-w-[780px] flex-col overflow-y-auto border-l border-[#252525] bg-[#0A0A0A] sm:h-[calc(100svh-3rem)] sm:border"
           >
             {/* Sticky modal top bar */}

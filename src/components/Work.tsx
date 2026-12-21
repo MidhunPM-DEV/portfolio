@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { PROJECTS, type ProjectItem } from "@/data/portfolio";
-import { EditorialReveal, HairlineRule } from "./MotionPrimitives";
+import { EditorialReveal, HairlineRule, ParallaxFrame } from "./MotionPrimitives";
 import { ProjectModal } from "./ProjectModal";
 
 export function Work() {
@@ -73,17 +73,19 @@ export function Work() {
                         : "aspect-[16/10] lg:col-span-7"
                     }`}
                   >
-                    <Image
-                      src={project.image}
-                      alt={project.imageAlt}
-                      fill
-                      sizes={
-                        project.aspect === "wide"
-                          ? "(max-width: 1024px) 100vw, 66vw"
-                          : "(max-width: 1024px) 100vw, 58vw"
-                      }
-                      className="editorial-monochrome object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
-                    />
+                    <ParallaxFrame>
+                      <Image
+                        src={project.image}
+                        alt={project.imageAlt}
+                        fill
+                        sizes={
+                          project.aspect === "wide"
+                            ? "(max-width: 1024px) 100vw, 66vw"
+                            : "(max-width: 1024px) 100vw, 58vw"
+                        }
+                        className="editorial-monochrome object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.035]"
+                      />
+                    </ParallaxFrame>
                     <span className="absolute top-4 left-4 border border-[#F5F5F5]/25 bg-[#0A0A0A]/80 px-2.5 py-1 text-[10px] tracking-[0.16em] text-[#D4D4D4] uppercase">
                       {project.status}
                     </span>

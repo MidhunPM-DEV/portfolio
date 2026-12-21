@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { NAV_ITEMS, SITE_CONFIG } from "@/data/portfolio";
+import { KeralaClock } from "./KeralaClock";
 import { EDITORIAL_EASE } from "./MotionPrimitives";
 
 export function Header() {
@@ -90,9 +91,7 @@ export function Header() {
               {SITE_CONFIG.brand}
             </a>
 
-            <span className="hidden text-[11px] font-normal tracking-[0.14em] text-[#B8B8B8] uppercase sm:inline-block">
-              {SITE_CONFIG.location}
-            </span>
+            <KeralaClock className="hidden text-[11px] font-normal tracking-[0.14em] text-[#B8B8B8] uppercase sm:inline-flex" />
           </div>
 
           {/* Right: Desktop minimal navigation */}
@@ -184,9 +183,7 @@ export function Header() {
             </nav>
 
             <div className="flex flex-col gap-2 border-t border-[#252525] pt-6">
-              <p className="text-[11px] tracking-[0.14em] text-[#888888] uppercase">
-                {SITE_CONFIG.location}
-              </p>
+              <KeralaClock className="text-[11px] tracking-[0.14em] text-[#888888] uppercase" />
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
                 className="text-sm text-[#F5F5F5] underline decoration-[#252525] underline-offset-4"

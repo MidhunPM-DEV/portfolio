@@ -1,7 +1,7 @@
 "use client";
 
-import { motion, MotionConfig } from "motion/react";
-import type { ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
+import { motion, MotionConfig, useScroll, useTransform } from "motion/react";
 
 export const EDITORIAL_EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -58,5 +58,32 @@ export function HairlineRule({ className = "", delay = 0 }: HairlineRuleProps) {
       style={{ transformOrigin: "left" }}
       className={`h-px w-full bg-[#252525] ${className}`}
     />
+  );
+}
+
+interface ParallaxFrameProps {
+  children: ReactNode;
+  className?: string;
+}
+
+export function ParallaxFrame({
+  children,
+  className = "",
+}: ParallaxFrameProps) {
+  const containerRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: containerRef,
+    offset: ["start end", "end start"],
+  });
+
+  // Percentage drift guarantees full bleed on every screen size with zero edge gaps
+  const y = useTransform(scrollYProgress, [0, 1], ["-5%", "5%"]);
+
+  return (
+    <div ref={containerRef} className={`relative h-full w-full overflow-hidden ${className}`}>
+      <motion.div style={{ y }} className="absolute -top-[7%] right-0 left-0 h-[114%]">
+        {children}
+      </motion.div>
+    </div>
   );
 }

@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Outfit } from "next/font/google";
 import { MotionProvider } from "@/components/MotionPrimitives";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { SITE_CONFIG } from "@/data/portfolio";
 import "./globals.css";
 
@@ -78,6 +80,9 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <ScrollProgress />
+        <SmoothScroll />
+        <div aria-hidden="true" className="film-grain" />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>

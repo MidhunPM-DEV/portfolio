@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowUp, ArrowUpRight, Check, Copy } from "lucide-react";
 import { SITE_CONFIG, SOCIAL_LINKS } from "@/data/portfolio";
 import { EditorialReveal, HairlineRule } from "./MotionPrimitives";
+import { smoothScrollToTop } from "./SmoothScroll";
 
 export function Contact() {
   const [copied, setCopied] = useState(false);
@@ -19,7 +20,7 @@ export function Contact() {
   };
 
   const handleBackToTop = () => {
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    smoothScrollToTop();
   };
 
   return (
