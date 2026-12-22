@@ -3,6 +3,7 @@ import { Inter, Outfit } from "next/font/google";
 import { MotionProvider } from "@/components/MotionPrimitives";
 import { ScrollProgress } from "@/components/ScrollProgress";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { CustomCursor } from "@/components/CustomCursor";
 import { SITE_CONFIG } from "@/data/portfolio";
 import "./globals.css";
 
@@ -25,7 +26,7 @@ export const metadata: Metadata = {
   description: SITE_CONFIG.seoDescription,
   keywords: [
     "Midhun PM",
-    "Midhun PM",
+    "Flutter Developer",
     "Dart Developer",
     "Software Developer",
     "Kerala",
@@ -71,15 +72,16 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${outfit.variable} bg-[#0A0A0A] text-[#F5F5F5]`}
+      className={`${inter.variable} ${outfit.variable} bg-background text-foreground`}
     >
-      <body className="min-h-screen bg-[#0A0A0A] text-[#F5F5F5] antialiased">
+      <body className="min-h-screen bg-background text-foreground antialiased">
         <a
           href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-[#F5F5F5] focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:tracking-widest focus:text-[#0A0A0A] focus:uppercase"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-100 focus:bg-foreground focus:px-4 focus:py-2 focus:text-xs focus:font-medium focus:tracking-widest focus:text-background focus:uppercase"
         >
           Skip to main content
         </a>
+        <CustomCursor />
         <ScrollProgress />
         <SmoothScroll />
         <div aria-hidden="true" className="film-grain" />

@@ -120,7 +120,7 @@ export function CustomCursor() {
           damping: 32,
           mass: 0.4,
         }}
-        className="flex items-center justify-center rounded-full border-[#F5F5F5]"
+        className="flex items-center justify-center rounded-full border-foreground"
       >
         <motion.span
           animate={{
@@ -128,7 +128,7 @@ export function CustomCursor() {
             scale: isLabel ? 1 : 0.65,
           }}
           transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          className="text-[10px] font-medium tracking-[0.16em] text-[#0A0A0A] uppercase select-none"
+          className="text-[10px] font-medium tracking-[0.16em] text-background uppercase select-none"
         >
           {label}
         </motion.span>

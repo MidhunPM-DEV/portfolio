@@ -71,7 +71,7 @@ export function VelocityMarquee() {
   return (
     <div
       aria-label="Core technologies"
-      className="relative w-full overflow-hidden border-y border-[#252525] bg-[#0A0A0A] py-5 md:py-6"
+      className="relative w-full overflow-hidden border-y border-border bg-background py-5 md:py-6"
     >
       <motion.div style={{ x }} className="flex w-max will-change-transform">
         {track}

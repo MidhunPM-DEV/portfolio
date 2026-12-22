@@ -47,13 +47,13 @@ export function KeralaClock({ className = "" }: KeralaClockProps) {
           <span aria-hidden="true" className="text-[#555555]">
             ·
           </span>
-          <span className="inline-flex items-center gap-1.5 tabular-nums text-[#F5F5F5]/90">
+          <span className="inline-flex items-center gap-1.5 tabular-nums text-foreground/90">
             <span
               aria-hidden="true"
-              className="clock-pulse h-1 w-1 rounded-full bg-[#F5F5F5]/75"
+              className="clock-pulse h-1 w-1 rounded-full bg-foreground/75"
             />
             <span>{time}</span>
-            <span className="text-[#888888]">IST</span>
+            <span className="text-muted">IST</span>
           </span>
         </>
       )}

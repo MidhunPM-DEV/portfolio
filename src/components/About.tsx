@@ -8,7 +8,7 @@ export function About() {
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="relative w-full bg-[#0A0A0A] px-5 py-24 sm:px-8 md:py-32 lg:px-14 lg:py-40"
+      className="relative w-full bg-background px-5 py-24 sm:px-8 md:py-32 lg:px-14 lg:py-40"
     >
       <div className="mx-auto w-full max-w-[1680px]">
         <HairlineRule className="mb-12 md:mb-16" />
@@ -16,7 +16,7 @@ export function About() {
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Section index / label column */}
           <EditorialReveal className="lg:col-span-3">
-            <p className="text-[11px] font-medium tracking-[0.18em] text-[#888888] uppercase">
+            <p className="text-[11px] font-medium tracking-[0.18em] text-muted uppercase">
               {ABOUT_CONTENT.index} — {ABOUT_CONTENT.eyebrow}
             </p>
           </EditorialReveal>
@@ -26,7 +26,7 @@ export function About() {
             <EditorialReveal delay={0.08}>
               <h2
                 id="about-heading"
-                className="font-display max-w-[920px] text-[clamp(2rem,4.4vw,3.85rem)] leading-[1.08] font-light tracking-[-0.02em] text-[#F5F5F5]"
+                className="font-display max-w-230 text-[clamp(2rem,4.4vw,3.85rem)] leading-[1.08] font-light tracking-[-0.02em] text-foreground"
               >
                 {ABOUT_CONTENT.lead}
               </h2>
@@ -43,19 +43,19 @@ export function About() {
             </div>
 
             {/* Minimal hairline specification list */}
-            <dl className="mt-16 grid grid-cols-1 border-t border-[#252525] sm:grid-cols-2 lg:mt-20">
+            <dl className="mt-16 grid grid-cols-1 border-t border-border sm:grid-cols-2 lg:mt-20">
               {ABOUT_CONTENT.details.map((item, idx) => (
                 <EditorialReveal
                   key={item.label}
                   delay={0.12 + idx * 0.05}
-                  className={`flex flex-col gap-2 border-b border-[#252525] py-6 ${
+                  className={`flex flex-col gap-2 border-b border-border py-6 ${
                     idx % 2 === 1 ? "sm:pl-8" : "sm:pr-8"
                   }`}
                 >
-                  <dt className="text-[10px] tracking-[0.18em] text-[#888888] uppercase">
+                  <dt className="text-[10px] tracking-[0.18em] text-muted uppercase">
                     {item.label}
                   </dt>
-                  <dd className="text-[15px] font-normal tracking-[-0.01em] text-[#F5F5F5]">
+                  <dd className="text-[15px] font-normal tracking-[-0.01em] text-foreground">
                     {item.value}
                   </dd>
                 </EditorialReveal>

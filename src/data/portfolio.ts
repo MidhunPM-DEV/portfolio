@@ -11,6 +11,12 @@ export interface ExpertiseGroup {
   skills: string[];
 }
 
+export interface ArchitectureNote {
+  index: string;
+  heading: string;
+  body: string;
+}
+
 export interface ProjectItem {
   id: string;
   index: string;
@@ -18,8 +24,14 @@ export interface ProjectItem {
   category: string;
   year: string;
   status: "Placeholder";
+  deviceType: "mobile" | "web" | "system";
+  role: string;
   description: string;
   details: string;
+  overview: string;
+  deliverables: string[];
+  architectureNotes: ArchitectureNote[];
+  checklist: string[];
   stack: string[];
   image: string;
   imageAlt: string;
@@ -137,10 +149,42 @@ export const PROJECTS: ProjectItem[] = [
     category: "MOBILE APPLICATION",
     year: "TEMPLATE",
     status: "Placeholder",
+    deviceType: "mobile",
+    role: "Flutter & Mobile Architecture",
     description:
       "Reserved showcase slot for a cross-platform Flutter application. Replace this entry with your app overview, architecture notes, and real device screenshots.",
     details:
       "Use this case study slot to present a Flutter mobile build — covering problem framing, state management approach, Firebase or REST API integration, and interface screenshots. Edit this item directly in src/data/portfolio.ts.",
+    overview:
+      "Placeholder case study template tailored for a production Flutter & Dart mobile build. Replace this copy with the problem statement, target audience, and constraints once you select the app you want to feature.",
+    deliverables: [
+      "iOS & Android App",
+      "State Architecture",
+      "API & Data Layer",
+      "UI Motion Polish",
+    ],
+    architectureNotes: [
+      {
+        index: "01",
+        heading: "Feature-First Structure",
+        body: "Document how you organize screens, controllers, repositories, and shared widgets so reviewers can immediately gauge maintainability and separation of concerns.",
+      },
+      {
+        index: "02",
+        heading: "State Management & Networking",
+        body: "Note your chosen state pattern (Riverpod, BLoC, Provider, etc.), how REST API or Firebase calls are typed and cached, and how loading/error states are handled gracefully.",
+      },
+      {
+        index: "03",
+        heading: "Performance & Native Polish",
+        body: "Highlight responsive breakpoints, smooth 60fps list rendering, offline considerations, and platform-appropriate navigation or gestures across Android and iOS.",
+      },
+    ],
+    checklist: [
+      "Replace title, overview, and stack in src/data/portfolio.ts",
+      "Swap public/images/project-mobile.jpg with real app screenshots",
+      "Add real live store or GitHub repository URLs",
+    ],
     stack: ["Flutter", "Dart", "Firebase", "REST APIs", "State Management"],
     image: "/images/project-mobile.jpg",
     imageAlt:
@@ -156,10 +200,42 @@ export const PROJECTS: ProjectItem[] = [
     category: "WEB APPLICATION",
     year: "TEMPLATE",
     status: "Placeholder",
+    deviceType: "web",
+    role: "Frontend & UI Engineering",
     description:
       "Reserved showcase slot for a modern web application or digital product built with Next.js, React, TypeScript, and Tailwind CSS.",
     details:
       "Use this slot to document a web product — layout system, responsiveness across devices, performance considerations, and live deployment link. Swap public/images/project-web.jpg with your actual project screenshot.",
+    overview:
+      "Placeholder case study template designed for a modern Next.js and React web build. Outline the product goal, user flows, design system choices, and technical trade-offs once your real project details are ready.",
+    deliverables: [
+      "Responsive Web App",
+      "Component System",
+      "SEO & Metadata",
+      "Motion Choreography",
+    ],
+    architectureNotes: [
+      {
+        index: "01",
+        heading: "App Router & Rendering Strategy",
+        body: "Explain how Server and Client Components are balanced to keep bundles lean while enabling rich interactivity where users actually need it.",
+      },
+      {
+        index: "02",
+        heading: "Type Safety & Design Tokens",
+        body: "Describe your TypeScript data modeling, reusable UI primitives, and Tailwind CSS token setup that keep typography, spacing, and contrast consistent.",
+      },
+      {
+        index: "03",
+        heading: "Accessibility & Speed",
+        body: "Summarize keyboard navigation, semantic landmarks, reduced-motion support, and image optimization decisions across desktop and mobile viewports.",
+      },
+    ],
+    checklist: [
+      "Replace title, overview, and stack in src/data/portfolio.ts",
+      "Swap public/images/project-web.jpg with a desktop screenshot",
+      "Point projectUrl and repoUrl to the live deployment and source",
+    ],
     stack: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     image: "/images/project-web.jpg",
     imageAlt:
@@ -175,10 +251,42 @@ export const PROJECTS: ProjectItem[] = [
     category: "UI SYSTEM / AI WORKFLOW",
     year: "TEMPLATE",
     status: "Placeholder",
+    deviceType: "system",
+    role: "Product Engineering & Systems",
     description:
       "Reserved showcase slot for a developer utility, component system, or AI-assisted digital product built from concept to working software.",
     details:
       "Use this slot to highlight how you combine interface design, clean code structure, and AI-assisted workflows to ship focused digital tools. Update src/data/portfolio.ts and public/images/project-system.jpg when ready.",
+    overview:
+      "Placeholder case study template suited for a design system, CLI utility, internal tool, or AI-assisted workflow project. Detail the problem it removes and how you structured it to stay simple and reliable.",
+    deliverables: [
+      "System Architecture",
+      "Reusable Primitives",
+      "Workflow Automation",
+      "Technical Docs",
+    ],
+    architectureNotes: [
+      {
+        index: "01",
+        heading: "Problem Framing & Scope",
+        body: "Capture the repetitive friction point or design inconsistency the tool solves and the deliberate constraints that kept the interface minimal.",
+      },
+      {
+        index: "02",
+        heading: "Modular Component & Token Layer",
+        body: "Document how primitives, utilities, or prompt/code templates compose together without coupling business logic to presentation.",
+      },
+      {
+        index: "03",
+        heading: "AI-Assisted Iteration Workflow",
+        body: "Show how you pair tools like Claude Code with manual code review, type checking, and linting to move quickly while preserving code quality.",
+      },
+    ],
+    checklist: [
+      "Replace title, overview, and stack in src/data/portfolio.ts",
+      "Swap public/images/project-system.jpg with diagrams or UI captures",
+      "Link to documentation, package, or GitHub repository",
+    ],
     stack: ["TypeScript", "Figma", "Claude Code", "GitHub"],
     image: "/images/project-system.jpg",
     imageAlt:
@@ -188,6 +296,21 @@ export const PROJECTS: ProjectItem[] = [
     aspect: "landscape",
   },
 ];
+
+export function getProjectBySlug(slug: string): ProjectItem | undefined {
+  return PROJECTS.find((project) => project.id === slug);
+}
+
+export function getAdjacentProjects(slug: string): {
+  prev: ProjectItem;
+  next: ProjectItem;
+} {
+  const index = PROJECTS.findIndex((project) => project.id === slug);
+  const safeIndex = index === -1 ? 0 : index;
+  const prev = PROJECTS[(safeIndex - 1 + PROJECTS.length) % PROJECTS.length];
+  const next = PROJECTS[(safeIndex + 1) % PROJECTS.length];
+  return { prev, next };
+}
 
 export const SOCIAL_LINKS: SocialLink[] = [
   {
@@ -206,3 +329,11 @@ export const SOCIAL_LINKS: SocialLink[] = [
     href: "https://www.instagram.com/",
   },
 ];
+
+export const MARQUEE_ITEMS = [
+  "FLUTTER",
+  "DART",
+  "NEXT.JS",
+  "TYPESCRIPT",
+  "AI WORKFLOWS",
+] as const;

@@ -76,7 +76,7 @@ export function Header() {
         transition={{ duration: 0.75, ease: EDITORIAL_EASE }}
         className={`fixed top-0 right-0 left-0 z-50 transition-colors duration-500 ${
           scrolled
-            ? "border-b border-[#252525] bg-[#0A0A0A]/92 backdrop-blur-[2px]"
+            ? "border-b border-border bg-background/92 backdrop-blur-[2px]"
             : "border-b border-transparent bg-transparent"
         }`}
       >
@@ -86,7 +86,7 @@ export function Header() {
             <a
               href="#home"
               onClick={() => handleNavClick("home")}
-              className="text-[11px] font-medium tracking-[0.14em] text-[#F5F5F5] uppercase transition-opacity duration-300 hover:opacity-70"
+              className="text-[11px] font-medium tracking-[0.14em] text-foreground uppercase transition-opacity duration-300 hover:opacity-70"
             >
               {SITE_CONFIG.brand}
             </a>
@@ -108,8 +108,8 @@ export function Header() {
                   onClick={() => handleNavClick(item.id)}
                   className={`relative py-1 text-[11px] tracking-[0.12em] uppercase transition-colors duration-300 ${
                     isActive
-                      ? "text-[#F5F5F5]"
-                      : "text-[#888888] hover:text-[#F5F5F5]"
+                      ? "text-foreground"
+                      : "text-muted hover:text-foreground"
                   }`}
                 >
                   {item.label}
@@ -117,7 +117,7 @@ export function Header() {
                     <motion.span
                       layoutId="activeNavIndicator"
                       transition={{ duration: 0.45, ease: EDITORIAL_EASE }}
-                      className="absolute right-0 -bottom-0.5 left-0 h-px bg-[#F5F5F5]"
+                      className="absolute right-0 -bottom-0.5 left-0 h-px bg-foreground"
                     />
                   )}
                 </a>
@@ -132,7 +132,7 @@ export function Header() {
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
-            className="inline-flex h-9 w-9 items-center justify-center text-[#F5F5F5] transition-opacity duration-300 hover:opacity-70 md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center text-foreground transition-opacity duration-300 hover:opacity-70 md:hidden"
           >
             {menuOpen ? <X className="h-5 w-5" strokeWidth={1.5} /> : <Menu className="h-5 w-5" strokeWidth={1.5} />}
           </button>
@@ -151,7 +151,7 @@ export function Header() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.35, ease: EDITORIAL_EASE }}
-            className="fixed inset-0 z-40 flex flex-col justify-between bg-[#0A0A0A] px-6 pt-28 pb-10 md:hidden"
+            className="fixed inset-0 z-40 flex flex-col justify-between bg-background px-6 pt-28 pb-10 md:hidden"
           >
             <nav aria-label="Mobile primary navigation" className="flex flex-col">
               {NAV_ITEMS.map((item, idx) => {
@@ -169,12 +169,12 @@ export function Header() {
                       delay: 0.04 * idx,
                       ease: EDITORIAL_EASE,
                     }}
-                    className={`flex items-baseline justify-between border-b border-[#252525] py-5 font-display text-3xl font-light tracking-[-0.01em] uppercase transition-colors ${
-                      isActive ? "text-[#F5F5F5]" : "text-[#888888]"
+                    className={`flex items-baseline justify-between border-b border-border py-5 font-display text-3xl font-light tracking-[-0.01em] uppercase transition-colors ${
+                      isActive ? "text-foreground" : "text-muted"
                     }`}
                   >
                     <span>{item.label}</span>
-                    <span className="font-sans text-[11px] tracking-[0.14em] text-[#666666]">
+                    <span className="font-sans text-[11px] tracking-[0.14em] text-subtle">
                       0{idx + 1}
                     </span>
                   </motion.a>
@@ -182,11 +182,11 @@ export function Header() {
               })}
             </nav>
 
-            <div className="flex flex-col gap-2 border-t border-[#252525] pt-6">
-              <KeralaClock className="text-[11px] tracking-[0.14em] text-[#888888] uppercase" />
+            <div className="flex flex-col gap-2 border-t border-border pt-6">
+              <KeralaClock className="text-[11px] tracking-[0.14em] text-muted uppercase" />
               <a
                 href={`mailto:${SITE_CONFIG.email}`}
-                className="text-sm text-[#F5F5F5] underline decoration-[#252525] underline-offset-4"
+                className="text-sm text-foreground underline decoration-[#252525] underline-offset-4"
               >
                 {SITE_CONFIG.emailDisplay}
               </a>

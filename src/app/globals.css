@@ -76,6 +76,16 @@ body {
   overflow-x: clip;
 }
 
+@media (pointer: fine) and (hover: hover) {
+  html.has-custom-cursor,
+  html.has-custom-cursor body,
+  html.has-custom-cursor a,
+  html.has-custom-cursor button,
+  html.has-custom-cursor [role="button"] {
+    cursor: none;
+  }
+}
+
 ::selection {
   background-color: #f5f5f5;
   color: #0a0a0a;

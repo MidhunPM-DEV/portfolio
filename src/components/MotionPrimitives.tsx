@@ -56,7 +56,7 @@ export function HairlineRule({ className = "", delay = 0 }: HairlineRuleProps) {
       viewport={{ once: true, amount: "some" }}
       transition={{ duration: 0.9, delay, ease: EDITORIAL_EASE }}
       style={{ transformOrigin: "left" }}
-      className={`h-px w-full bg-[#252525] ${className}`}
+      className={`h-px w-full bg-border ${className}`}
     />
   );
 }
